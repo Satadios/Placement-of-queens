@@ -12,7 +12,12 @@ int main(void) {
         return 1;
     }
 
-    long long count = MethodBones(k);
-    printf("Всего расстановок: %lld\n", count);
+    printf("\nМетод 1 (матрица):\n");
+    long long countMatrix = MethodMatrix(k);
+    printf("Всего расстановок: %lld\n", countMatrix);
+
+    printf("\nМетод 2 (Костюк):\n");
+    long long countBones = MethodBones(k);
+    printf("Всего расстановок: %lld\n", countBones);
     return 0;
 }

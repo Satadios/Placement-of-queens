@@ -8,6 +8,7 @@
 #include <stddef.h>
 #define MAX_K 20
 
+long long MethodMatrix(int n);
 long long MethodBones(int n);
 
 #endif //PLACEMENT_QUEENS__FUNC_DECISION_H
