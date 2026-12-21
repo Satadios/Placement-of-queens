@@ -37,22 +37,41 @@ long long MethodBones(int n) {
 
 static int S1[MAX_K][MAX_K];
 
+static void swapRows(int a, int b, int K) {
+    for (int j = 0; j < K; j++) {
+        int t = S1[a][j];
+        S1[a][j] = S1[b][j];
+        S1[b][j] = t;
+    }
+}
+
+static int safe(int r, int K) {
+    int c = 0;
+    while (!S1[r][c]) c++;
+
+    for (int d = 1; d <= r; d++) {
+        if (c - d >= 0 && S1[r - d][c - d]) return 0;
+        if (c + d < K && S1[r - d][c + d]) return 0;
+    }
+    return 1;
+}
+
 void matrix(int r, int K) {
     if (r == K) { count++; return; }
-    for (int c = 0; c < K; c++) {
-        int ok = 1;
-        for (int i = 0; i < r; i++)
-            for (int j = 0; j < K; j++)
-                if (S1[i][j] && (j == c || abs(i - r) == abs(j - c))) ok = 0;
-        if (ok) {
-            S1[r][c] = 1;
+
+    for (int i = r; i < K; i++) {
+        swapRows(r, i, K);
+        if (safe(r, K))
             matrix(r + 1, K);
-            S1[r][c] = 0;
-        }
+        swapRows(r, i, K);
     }
 }
 
 long long MethodMatrix(int n) {
+    for (int i = 0; i < n; i++)
+        for (int j = 0; j < n; j++)
+            S1[i][j] = (i == j);
+
     count = 0;
     matrix(0, n);
     return count;
