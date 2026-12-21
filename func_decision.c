@@ -35,7 +35,7 @@ long long MethodBones(int n) {
     return count;
 }
 
-static int S1[MAX_K][MAX_K];   // было matrix[MAX_K][MAX_K]
+static int S1[MAX_K][MAX_K];
 
 void matrix(int r, int K) {
     if (r == K) { count++; return; }
@@ -46,7 +46,7 @@ void matrix(int r, int K) {
                 if (S1[i][j] && (j == c || abs(i - r) == abs(j - c))) ok = 0;
         if (ok) {
             S1[r][c] = 1;
-            matrix(r + 1, K);   // добавлен K
+            matrix(r + 1, K);
             S1[r][c] = 0;
         }
     }
@@ -54,6 +54,6 @@ void matrix(int r, int K) {
 
 long long MethodMatrix(int n) {
     count = 0;
-    matrix(0, n);               // начинаем с нулевой строки, размер доски n
+    matrix(0, n);
     return count;
 }
