@@ -1,33 +1,37 @@
-# Placement-of-queens
+# Placement of Queens
 
-Расстановка K ферзей на доске K×K так, чтобы они не атаковали друг друга.
+Solving the N queens problem on an N × N board using two methods.
 
-## Входные и выходные данные
-- Вход: K (от 1 до 20).
-- Выход: количество растановок .
+## Input and Output
+- Input: K, the board size (from 1 to 100).
+- Output: the number of arrangements.
 
-## Методы
-1. `MethodMatrix` — перебор «в лоб». Ставит по одному ферзю в строку, перебирает все K^K вариантов
-   и проверяет каждую заполненную доску по матрице.
-2. `MethodBones` — алгоритм из лекций Ю.Л. Костюка (бэктрекинг). Занятые столбцы и диагонали
-   хранятся в массивах, поэтому тупиковые ветви отсекаются сразу.
+Note: the search time grows very quickly, so large values of K cannot be computed in practice.
 
-## Сравнение
-| | Матрица | Костюк |
+## Methods
+1. `MethodMatrix`: backtracking on a K × K matrix. All queens start on the main diagonal,
+   rows are swapped, and diagonals are checked cell by cell.
+2. `MethodBones`: the algorithm from Y.L. Kostyuk's lectures. Occupied columns and diagonals
+   are stored in arrays, so each check takes constant time.
+
+## Comparison
+| | Matrix | Kostyuk |
 |---|---|---|
-| Проверка клетки | O(K) | O(1) |
-| Отсечение тупиков | нет | есть |
-| Память | O(K²) | O(K) |
-| Достоинства | простой и наглядный | намного быстрее |
-| Недостатки | пригоден только для малых K | сложнее понять индексы диагоналей |
+| Cell check | O(K) | O(1) |
+| Pruning | yes | yes |
+| Memory | O(K²) | O(K) |
+| Pros | simple and visual | faster |
+| Cons | slower checks | diagonal indices are harder to understand |
 
-При K = 8 матричный метод проверяет 16 777 216 досок, метод Костюка делает 2057 вызовов `Queen`.
+For K = 8, `matrix` is called 2057 times and `Queen` 1965 times.
 
-## Количество решений
-| K | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
-|---|---|---|---|---|---|---|---|---|
-| Решений | 1 | 0 | 0 | 2 | 10 | 4 | 40 | 92 |
+## Installation and Run
 
-## Сборка
-    gcc -O2 main.c func_decision.c -o queens
-    ./queens
+### Requirements
+- CLion with a configured C compiler (MinGW, GCC or Clang)
+
+### Steps
+1. Clone the repository: `git clone https://github.com/Satadios/Placement-of-queens.git`
+2. In CLion, choose **File → Open** and select the `Placement-of-queens` folder.
+3. Wait until CMake finishes loading the project.
+4. Press **Run** (Shift+F10, on macOS Ctrl+R).
