@@ -22,3 +22,10 @@ int main(void) {
 
     return 0;
 }
+
+// -1 Input error
+// 0 Input error
+// 1  maethod 1 1 method 2 1
+// 10  method 1 724 method 2 724
+// 12 method 1 14200 method 2 14200 ( задержка у обоих функций у второй больше)
+// 101 Input error

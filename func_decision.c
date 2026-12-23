@@ -3,72 +3,74 @@
 
 #include <stdlib.h>
 
-static int S[MAX_K];
-static int RIGHT_diagonal[2 * MAX_K - 1];
-static int LEFT_diagonal[2 * MAX_K - 1];
-static long long count;
 
-static void Queen(int j, int n) {
-    for (int i = 0; i < n; i++) {
-        int r = j - i + n - 1;
-        int l = j + i;
+long long Queen(int stroke, int size_table, int S[], int RIGHT_diagonal[], int LEFT_diagonal[]) {
+    long long count = 0;
+    for (int bars = 0; bars < size_table; bars++) {
+        int r = stroke - bars + size_table - 1;
+        int l = stroke + bars;
 
-        if (!S[i] && !RIGHT_diagonal[r] && !LEFT_diagonal[l]) {
-            S[i] = RIGHT_diagonal[r] = LEFT_diagonal[l] = 1;
+        if (!S[bars] && !RIGHT_diagonal[r] && !LEFT_diagonal[l]) {
+            S[bars] = RIGHT_diagonal[r] = LEFT_diagonal[l] = 1;
 
-            if (j == n - 1) {
+            if (stroke == size_table - 1) {
                 count++;
             } else {
-                Queen(j + 1, n);
+                count += Queen(stroke + 1, size_table,S, RIGHT_diagonal, LEFT_diagonal);
             }
 
-            S[i] = RIGHT_diagonal[r] = LEFT_diagonal[l] = 0;
+            S[bars] = RIGHT_diagonal[r] = LEFT_diagonal[l] = 0;
         }
     }
-}
-
-long long MethodBones(int n) {
-    count = 0;
-    Queen(0, n);
     return count;
 }
 
-static void swapRows(int S1[][MAX_K], int a, int b, int K) {
-    for (int j = 0; j < K; j++) {
-        int t = S1[a][j];
-        S1[a][j] = S1[b][j];
-        S1[b][j] = t;
+long long MethodBones(int n) {
+    int S[MAX_K] = {0};
+    int RIGHT_diagonal[2 * MAX_K - 1] = {0};
+    int LEFT_diagonal[2 * MAX_K - 1] = {0};
+
+    return Queen(0, n, S, RIGHT_diagonal, LEFT_diagonal);
+}
+
+
+
+static void swapRows(int S1[][MAX_K], int first_stroke, int second_stroke, int size_table) {
+    for (int bars = 0; bars < size_table; bars++) {
+        int t = S1[first_stroke][bars];
+        S1[first_stroke][bars] = S1[second_stroke][bars];
+        S1[second_stroke][bars] = t;
     }
 }
 
-static int safe(int S1[][MAX_K], int r, int K) {
+static int safe(int S1[][MAX_K], int stroke_check, int size_table) {
     int c = 0;
-    while (!S1[r][c]) c++;
+    while (!S1[stroke_check][c]) c++;
 
-    for (int d = 1; d <= r; d++) {
-        if (c - d >= 0 && S1[r - d][c - d]) return 0;
-        if (c + d < K && S1[r - d][c + d]) return 0;
+    for (int d = 1; d <= stroke_check; d++) {
+        if (c - d >= 0 && S1[stroke_check - d][c - d]) return 0;
+        if (c + d < size_table && S1[stroke_check - d][c + d]) return 0;
     }
     return 1;
 }
 
-void matrix(int S1[][MAX_K], int r, int K) {
-    if (r == K) { count++; return; }
+static long long matrix(int S1[][MAX_K], int fill_stroke, int size_table) {
+    if (fill_stroke == size_table) return 1;
 
-    for (int i = r; i < K; i++) {
-        swapRows(S1,r, i, K);
-        if (safe(S1,r, K))
-            matrix(S1,r + 1, K);
-        swapRows(S1 ,r, i, K);
+    long long count = 0;
+
+    for (int i = fill_stroke; i < size_table; i++) {
+        swapRows(S1, fill_stroke, i, size_table);
+        if (safe(S1, fill_stroke, size_table))
+            count += matrix(S1, fill_stroke + 1, size_table);
+        swapRows(S1, fill_stroke, i, size_table);
     }
+    return count;
 }
 
-long long MethodMatrix(int n) {
+long long MethodMatrix(int size_count) {
     int S1[MAX_K][MAX_K] = {0};
-    for (int i = 0; i < n; i++)
+    for (int i = 0; i < size_count; i++)
             S1[i][i] = 1;
-
-    count = 0;
-    matrix(S1, 0, n);
-    return count;
+    return matrix(S1, 0, size_count);
 }
