@@ -26,24 +26,30 @@ long long Queen(int stroke, int size_table, int S[], int RIGHT_diagonal[], int L
 }
 
 long long MethodBones(int n) {
-    int S[MAX_K] = {0};
-    int RIGHT_diagonal[2 * MAX_K - 1] = {0};
-    int LEFT_diagonal[2 * MAX_K - 1] = {0};
+    int *S = calloc(n, sizeof(int));
+    int *RIGHT_diagonal = calloc(2 * (size_t)n - 1, sizeof(int));
+    int *LEFT_diagonal = calloc(2 * (size_t)n - 1, sizeof(int));
+    long long result = -1;
 
-    return Queen(0, n, S, RIGHT_diagonal, LEFT_diagonal);
+    if (S && RIGHT_diagonal && LEFT_diagonal)
+        result = Queen(0, n, S, RIGHT_diagonal, LEFT_diagonal);
+
+    free(S);
+    free(RIGHT_diagonal);
+    free(LEFT_diagonal);
+    return result;
 }
 
 
 
-static void swapRows(int S1[][MAX_K], int first_stroke, int second_stroke, int size_table) {
-    for (int bars = 0; bars < size_table; bars++) {
-        int t = S1[first_stroke][bars];
-        S1[first_stroke][bars] = S1[second_stroke][bars];
-        S1[second_stroke][bars] = t;
-    }
+static void swapRows(int **S1, int first_stroke, int second_stroke) {
+    int *t = S1[first_stroke];
+    S1[first_stroke] = S1[second_stroke];
+    S1[second_stroke] = t;
+
 }
 
-static int safe(int S1[][MAX_K], int stroke_check, int size_table) {
+static int safe(int **S1, int stroke_check, int size_table) {
     int c = 0;
     while (!S1[stroke_check][c]) c++;
 
@@ -54,23 +60,36 @@ static int safe(int S1[][MAX_K], int stroke_check, int size_table) {
     return 1;
 }
 
-static long long matrix(int S1[][MAX_K], int fill_stroke, int size_table) {
+static long long matrix(int **S1, int fill_stroke, int size_table) {
     if (fill_stroke == size_table) return 1;
 
     long long count = 0;
 
     for (int i = fill_stroke; i < size_table; i++) {
-        swapRows(S1, fill_stroke, i, size_table);
+        swapRows(S1, fill_stroke, i);
         if (safe(S1, fill_stroke, size_table))
             count += matrix(S1, fill_stroke + 1, size_table);
-        swapRows(S1, fill_stroke, i, size_table);
+        swapRows(S1, fill_stroke, i);
     }
     return count;
 }
 
 long long MethodMatrix(int size_count) {
-    int S1[MAX_K][MAX_K] = {0};
-    for (int i = 0; i < size_count; i++)
-            S1[i][i] = 1;
-    return matrix(S1, 0, size_count);
+    int **S1 = calloc(size_count, sizeof(int *));
+    if (!S1) return -1;
+
+    long long result = -1;
+    int i;
+    for (i = 0; i < size_count; i++) {
+        S1[i] = calloc(size_count, sizeof(int));
+        if (!S1[i]) break;
+        S1[i][i] = 1;
+    }
+    if (i == size_count)
+        result = matrix(S1, 0, size_count);
+
+    for (i = 0; i < size_count; i++)
+        free(S1[i]);
+    free(S1);
+    return result;
 }
