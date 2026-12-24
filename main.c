@@ -6,8 +6,8 @@
 int main(void) {
     int k;
 
-    printf("Input K (1..%d): ", MAX_K);
-    if (scanf("%d", &k) != 1 || k < 1 || k > MAX_K) {
+    printf("Input K (1..%d): ");
+    if (scanf("%d", &k) != 1 || k < 1) {
         printf("input error\n");
         return 1;
     }
