@@ -6,8 +6,8 @@
 int main(void) {
     int k;
 
-    printf("Input K (1..%d): ", MAX_K);
-    if (scanf("%d", &k) != 1 || k < 1 || k > MAX_K) {
+    printf("Input K: ");
+    if (scanf("%d", &k) != 1 || k < 1) {
         printf("input error\n");
         return 1;
     }
@@ -27,5 +27,5 @@ int main(void) {
 // 0 Input error
 // 1  maethod 1 1 method 2 1
 // 10  method 1 724 method 2 724
-// 12 method 1 14200 method 2 14200 ( задержка у обоих функций у второй больше)
-// 101 Input error
+// 12 method 1 14200 method 2 14200 ( задержка у обоих функций, у второй больше)
+
