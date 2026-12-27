@@ -7,7 +7,7 @@
 
 #include <stddef.h>
 
-long long MethodMatrix(int size_count);
+long long MethodMatrix(int n);
 long long MethodBones(int n);
 
 #endif //PLACEMENT_QUEENS__FUNC_DECISION_H
